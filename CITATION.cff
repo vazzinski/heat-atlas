@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its derived data, please cite it as below, and cite NASA POWER and MERRA-2."
+title: "Heat Atlas: Climate change, city by city"
+type: software
+authors:
+  - family-names: Azzimato
+    given-names: Valerio
+    affiliation: "Vert Project SRL; Università degli Studi Link Campus di Roma"
+license: MIT
+repository-code: "https://github.com/vazzinski/heat-atlas"
+url: "https://vert-heat-atlas.netlify.app"
+keywords: [climate change, urban heat, open data, NASA POWER, sonification, data accessibility]
+references:
+  - type: data
+    title: "NASA POWER (Prediction Of Worldwide Energy Resources) API v2.10"
+    authors:
+      - name: "NASA Langley Research Center"
+    url: "https://power.larc.nasa.gov/"
+  - type: article
+    title: "The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2)"
+    authors:
+      - family-names: Gelaro
+        given-names: Ronald
+    journal: "Journal of Climate"
+    year: 2017
+    doi: "10.1175/JCLI-D-16-0758.1"

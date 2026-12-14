@@ -1,0 +1,72 @@
+city,country,continent,lat,lon
+Rome,Italy,Europe,41.89,12.48
+Milan,Italy,Europe,45.46,9.19
+Naples,Italy,Europe,40.85,14.27
+London,United Kingdom,Europe,51.51,-0.13
+Paris,France,Europe,48.86,2.35
+Berlin,Germany,Europe,52.52,13.4
+Madrid,Spain,Europe,40.42,-3.7
+Barcelona,Spain,Europe,41.39,2.17
+Seville,Spain,Europe,37.39,-5.98
+Lisbon,Portugal,Europe,38.72,-9.14
+Athens,Greece,Europe,37.98,23.73
+Vienna,Austria,Europe,48.21,16.37
+Rotterdam,Netherlands,Europe,51.92,4.48
+Stockholm,Sweden,Europe,59.33,18.07
+Warsaw,Poland,Europe,52.23,21.01
+Moscow,Russia,Europe,55.76,37.62
+Istanbul,Türkiye,Europe,41.01,28.98
+Reykjavík,Iceland,Europe,64.15,-21.94
+Cairo,Egypt,Africa,30.04,31.24
+Casablanca,Morocco,Africa,33.57,-7.59
+Lagos,Nigeria,Africa,6.52,3.38
+Accra,Ghana,Africa,5.6,-0.19
+Freetown,Sierra Leone,Africa,8.48,-13.23
+Kinshasa,DR Congo,Africa,-4.32,15.31
+Addis Ababa,Ethiopia,Africa,9.03,38.74
+Nairobi,Kenya,Africa,-1.29,36.82
+Dar es Salaam,Tanzania,Africa,-6.79,39.21
+Johannesburg,South Africa,Africa,-26.2,28.05
+Cape Town,South Africa,Africa,-33.92,18.42
+Dubai,United Arab Emirates,Asia,25.2,55.27
+Riyadh,Saudi Arabia,Asia,24.71,46.68
+Tehran,Iran,Asia,35.69,51.39
+Karachi,Pakistan,Asia,24.86,67.01
+New Delhi,India,Asia,28.61,77.21
+Ahmedabad,India,Asia,23.02,72.57
+Mumbai,India,Asia,19.08,72.88
+Chennai,India,Asia,13.08,80.27
+Kolkata,India,Asia,22.57,88.36
+Dhaka,Bangladesh,Asia,23.81,90.41
+Bangkok,Thailand,Asia,13.76,100.5
+Ho Chi Minh City,Vietnam,Asia,10.82,106.63
+Kuala Lumpur,Malaysia,Asia,3.14,101.69
+Singapore,Singapore,Asia,1.35,103.82
+Jakarta,Indonesia,Asia,-6.21,106.85
+Manila,Philippines,Asia,14.6,120.98
+Hong Kong,China,Asia,22.32,114.17
+Shanghai,China,Asia,31.23,121.47
+Beijing,China,Asia,39.9,116.41
+Seoul,South Korea,Asia,37.57,126.98
+Tokyo,Japan,Asia,35.68,139.69
+Sydney,Australia,Oceania,-33.87,151.21
+Melbourne,Australia,Oceania,-37.81,144.96
+Perth,Australia,Oceania,-31.95,115.86
+Auckland,New Zealand,Oceania,-36.85,174.76
+New York,United States,North America,40.71,-74.01
+Chicago,United States,North America,41.88,-87.63
+Miami,United States,North America,25.76,-80.19
+Houston,United States,North America,29.76,-95.37
+Phoenix,United States,North America,33.45,-112.07
+Los Angeles,United States,North America,34.05,-118.24
+Toronto,Canada,North America,43.65,-79.38
+Montréal,Canada,North America,45.5,-73.57
+Anchorage,United States,North America,61.22,-149.9
+Mexico City,Mexico,North America,19.43,-99.13
+Bogotá,Colombia,South America,4.71,-74.07
+Medellín,Colombia,South America,6.24,-75.58
+Lima,Peru,South America,-12.05,-77.04
+Santiago,Chile,South America,-33.45,-70.67
+São Paulo,Brazil,South America,-23.55,-46.63
+Rio de Janeiro,Brazil,South America,-22.91,-43.17
+Buenos Aires,Argentina,South America,-34.6,-58.38

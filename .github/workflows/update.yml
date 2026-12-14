@@ -1,0 +1,56 @@
+name: Monthly data update
+
+on:
+  schedule:
+    - cron: "17 4 3 * *"   # 04:17 UTC on the 3rd of every month
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Download everything again (POWER sometimes revises past values)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore downloaded NASA POWER files
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: power-raw-${{ github.run_id }}
+          restore-keys: power-raw-
+      - name: Download (only what is new)
+        run: python pipeline/fetch.py ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Build tables and site data
+        run: python pipeline/build.py
+      - name: Check
+        run: python pipeline/check.py
+      - name: Render site
+        run: python pipeline/render.py
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          git config user.name "heat-atlas-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/csv public
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No new data."
+          else
+            git commit -m "Data update $(date -u +%Y-%m-%d)"; git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy to Netlify
+        if: steps.commit.outputs.changed == 'true' && env.NETLIFY_AUTH_TOKEN != ''
+        run: npx -y netlify-cli@17 deploy --prod --dir public --site "$NETLIFY_SITE_ID" --message "Data update"

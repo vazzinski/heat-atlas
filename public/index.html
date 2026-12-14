@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate change, city by city — Heat Atlas</title>
+<meta name="description" content="An interactive globe and sonification instrument for 20 years (2006–2025) of temperature, heat, rain, humidity, sunshine and wind in 71 large cities.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2307090f' stroke='%23ff6b3d' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="#top"><span class="brand-dot"></span>Heat Atlas</a>
+  <div class="nav-links"><a href="#explore">Explore</a><a href="#read">How to read</a><a href="#story">Story</a><a href="#listen">Listen</a><a href="#data">Data</a><a href="#sources">Sources</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <div class="kicker">Vert Project · climate case report · 2006–2025</div>
+    <h1>Climate change,<br><em>city by city</em></h1>
+    <p class="lead">An interactive atlas of 20 years of climate (2006–2025) in 71 large cities. Spin the globe to see how each city compares with its own 1991–2020 normal, read the story of what changed, and listen to the data as sound.</p>
+    <div class="hero-cta"><a class="btn btn-hot" href="#explore">Explore the globe</a><a class="btn" href="#listen">Listen to the data ♪</a></div>
+  </div>
+</header>
+
+<section class="explore" id="explore">
+  <div class="panel controls">
+    <label class="ctl"><span>Factor</span>
+      <select id="metric">
+        <option value="t_anom" selected>Temperature vs 1991–2020 normal</option>
+        <option value="trend">Warming trend 2006–2025</option>
+        <option value="t_mean">Mean temperature</option>
+        <option value="t_max">Average daily high</option>
+        <option value="t_min">Average daily low</option>
+        <option value="hot_days">Days ≥ 35 °C</option>
+        <option value="tropical_nights">Nights ≥ 20 °C</option>
+        <option value="precip_pct">Rainfall vs normal</option>
+        <option value="precip_mm">Total rainfall</option>
+        <option value="humidity">Relative humidity</option>
+        <option value="solar">Solar radiation</option>
+        <option value="wind">Wind speed</option>
+      </select></label>
+    <div class="ctl year-ctl"><span>Year <b id="year-lab">2025</b></span><input type="range" id="year" min="2006" max="2025" value="2025" step="1" aria-label="Year"></div>
+    <button class="btn btn-small" id="play-years" aria-pressed="false">▶ Play the years</button>
+    <label class="chk"><input type="checkbox" id="only-int"> Only cities with heat interventions ◆</label>
+  </div>
+  <div class="explore-grid">
+    <div class="globe-wrap">
+      <div id="globe" class="globe" aria-label="Interactive globe"></div>
+      <div class="globe-btns"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="spin" aria-pressed="true" aria-label="Spin">⟳</button></div>
+      <div class="legend" id="legend"></div>
+      <p class="hint">Drag to rotate · scroll to zoom · click a dot · dashed ring = heat intervention</p>
+    </div>
+    <aside class="panel city" id="city-card">
+      <div class="city-place" id="cc-place"></div>
+      <h2 class="city-name" id="cc-name">—</h2>
+      <select id="city-select" aria-label="Jump to a city"></select>
+      <div class="facts" id="cc-facts"></div>
+      <div class="spark-title">20 years of <span id="cc-metric"></span></div>
+      <div class="chart" id="cc-spark"></div>
+      <div id="cc-interv"></div>
+      <a class="btn btn-small btn-hot" href="#listen" id="cc-listen">♪ Listen to this city</a>
+    </aside>
+  </div>
+</section>
+
+<section class="read" id="read">
+  <h2 class="sec-title">How to read this atlas</h2>
+  <div class="read-grid">
+    <div class="read-card"><div class="read-n">01</div><h3>Each city has its own “normal”</h3><p>The <b>normal</b> is the average climate of 1991–2020, the 30-year yardstick weather services use. Cairo is always hotter than Oslo; what matters for climate change is how far each place drifts from <i>its own</i> normal.</p></div>
+    <div class="read-card"><div class="read-n">02</div><h3>Anomaly: one year against the normal</h3><p>An <b>anomaly</b> of +1.0 °C means that year was one degree warmer than the city’s 1991–2020 average. Red dots are warmer than normal, blue cooler. A single year can be cool even in a warming world: weather is noisy.</p></div>
+    <div class="read-card"><div class="read-n">03</div><h3>Trend: twenty years in one number</h3><p>The <b>trend</b> is the straight line through the 20 yearly values, in °C per decade. +0.5 °C/decade means that, at this pace, the city warms by half a degree every ten years. It filters out the year-to-year noise.</p></div>
+    <div class="read-card"><div class="read-n">04</div><h3>Heat is more than an average</h3><p><b>Days ≥ 35 °C</b> count dangerous afternoons; <b>nights ≥ 20 °C</b> (“tropical nights”) count nights when bodies and buildings can’t cool down. Rain, humidity, sunshine and wind shape how heat is felt and handled.</p></div>
+  </div>
+  <p class="caveat">Every value describes a square of about 50 km around the city centre from NASA’s MERRA-2 reanalysis, not a single weather station. It captures the regional climate, not the extra heat of streets and buildings (the urban heat island).</p>
+</section>
+
+<section class="story" id="story">
+  <article class="chapter" id="ch1">
+    <div class="ch-text"><div class="ch-n">Chapter 1</div><h2>The world’s cities, year by year</h2><p id="ch1-text"></p><p class="small">Each bar: the average anomaly of all 71 cities. Click a bar to show that year on the globe.</p></div>
+    <div class="panel chart tall" id="ch-years"></div>
+  </article>
+  <article class="chapter" id="ch2">
+    <div class="ch-text"><div class="ch-n">Chapter 2</div><h2>Where it is warming fastest</h2><p id="ch2-text"></p>
+      <label class="ctl"><span>Continent</span><select id="cont"><option value="">All continents</option><option>Europe</option><option>Africa</option><option>Asia</option><option>Oceania</option><option>North America</option><option>South America</option></select></label></div>
+    <div class="panel chart" id="ch-rank"></div>
+  </article>
+  <article class="chapter wide" id="ch3">
+    <div class="ch-text"><div class="ch-n">Chapter 3</div><h2>More than temperature: <span class="city-ref"></span></h2><p>Heat is felt through daytime highs, nights that never cool down, rain, humidity, sunshine and wind. The dashed line is the 1991–2020 normal. Choose another city on the globe to change these charts.</p></div>
+    <div class="minis" id="ch-factors"></div>
+    <h3 class="sub-h">Month by month in <span class="city-ref"></span> <span class="small">· each square is a month compared with its own 1991–2020 normal</span></h3>
+    <div class="panel chart" id="ch-months"></div>
+  </article>
+  <article class="chapter" id="ch4">
+    <div class="ch-text"><div class="ch-n">Chapter 4</div><h2>Cities that are acting</h2><p>Twelve cities run documented programmes against urban heat: trees, water, shade, reflective streets, early warnings. The chart compares each city’s warming trend (filled dot) with the average of the other cities on its continent (hollow dot).</p><p class="small warn">Read with care: these data average a 50 km square, so they show the regional climate, not the street-level cooling these projects target, and most started too recently to move a 20-year trend. A city below its continent is not proof that its programme worked.</p></div>
+    <div class="panel chart" id="ch-acting"></div>
+    <div class="cards" id="ch-cards"></div>
+  </article>
+  <article class="chapter wide" id="ch5">
+    <div class="ch-text"><div class="ch-n">Chapter 5</div><h2>Every city, every year</h2><p>Each square is one city in one year, against its normal. Cities are sorted from the fastest-warming at the top: the redder the right-hand side, the hotter the recent years have run.</p></div>
+    <div class="panel chart" id="ch-heat"></div>
+  </article>
+</section>
+
+<section class="listen" id="listen">
+  <div class="listen-head">
+    <div class="kicker">Sonification lab · for Vert</div>
+    <h2 class="sec-title">Listen to the data</h2>
+    <p>Turn the climate record into sound. Pitch follows the factor you choose, so warmer years climb higher; a second voice, a noise layer and stereo position carry other factors. Use headphones. If you connect a synth or a DAW, the same events are sent as MIDI.</p>
+  </div>
+  <div class="tracks-wrap" id="our-sonifications">
+    <h3 class="sub-h">Sonifications by the Vert team</h3>
+    <div class="tracks" id="tracks"><p class="small">Loading…</p></div>
+    <details class="preview-local">
+      <summary>Preview an audio file of your own</summary>
+      <p class="small">Drop a WAV, MP3, OGG or M4A file here to hear it with its waveform. The file stays on your device and is not uploaded.</p>
+      <label class="drop" id="drop"><input type="file" id="local-file" accept="audio/*"><span>Drop a file or click to choose</span></label>
+      <div id="local-player"></div>
+    </details>
+  </div>
+  <h3 class="sub-h">Generative sketch <span class="small">· a first automatic sonification, to be replaced by the team's own work</span></h3>
+  <div class="listen-grid">
+    <div class="panel listen-ctl">
+      <label class="ctl"><span>Mode</span><select id="s-mode">
+        <option value="city-years">One city · 20 years (20 notes)</option>
+        <option value="city-months">One city · 240 months (continuous)</option>
+        <option value="world">The world · each year, cities west → east</option>
+      </select></label>
+      <label class="ctl"><span>City</span><select id="s-city"></select></label>
+      <label class="ctl"><span>Pitch follows</span><select id="s-pitch">
+        <option value="t_anom">Temperature vs normal</option>
+        <option value="t_max">Average daily high</option>
+        <option value="tropical_nights">Nights ≥ 20 °C</option>
+        <option value="hot_days">Days ≥ 35 °C</option>
+        <option value="precip_pct">Rainfall vs normal</option>
+        <option value="humidity">Humidity</option>
+      </select></label>
+      <label class="ctl"><span>Scale</span><select id="s-scale">
+        <option value="minpent">Minor pentatonic</option><option value="major">Major</option><option value="dorian">Dorian</option><option value="whole">Whole tone</option><option value="chrom">Chromatic (raw)</option>
+      </select></label>
+      <label class="ctl"><span>Root note <b id="s-root-lab">A2</b></span><input type="range" id="s-root" min="33" max="57" value="45"></label>
+      <label class="ctl"><span>Tempo <b id="s-tempo-lab">120</b> BPM</span><input type="range" id="s-tempo" min="40" max="320" value="120"></label>
+      <label class="ctl"><span>Volume</span><input type="range" id="s-vol" min="0" max="100" value="70"></label>
+      <div class="ctl-row"><label class="chk"><input type="checkbox" id="s-bass" checked> Bass: nights ≥ 20 °C</label><label class="chk"><input type="checkbox" id="s-noise" checked> Noise: rainfall</label><label class="chk"><input type="checkbox" id="s-loop"> Loop</label></div>
+      <div class="ctl-row"><button class="btn btn-hot" id="s-play">▶ Play</button><button class="btn" id="s-stop">■ Stop</button></div>
+      <div class="midi"><label class="ctl"><span>MIDI out</span><select id="s-midi"><option value="">Off</option></select></label><label class="ctl"><span>Channel</span><select id="s-ch"></select></label><p class="small" id="s-midi-note">MIDI needs Chrome or Edge and a connected device or virtual port (IAC Driver on macOS, loopMIDI on Windows).</p></div>
+    </div>
+    <div class="panel listen-vis">
+      <div class="now" id="s-now"><span class="now-big">—</span><span class="now-small">press play</span></div>
+      <div class="chart" id="s-chart"></div>
+      <div class="map-table" id="s-map"></div>
+      <div class="exports"><span class="small">Raw data for your own patches (Max, Pure Data, SuperCollider, Ableton):</span><button class="btn btn-small" id="dl-city">↓ This city · CSV</button><button class="btn btn-small" id="dl-all">↓ All cities · CSV</button><button class="btn btn-small" id="dl-json">↓ Everything · JSON</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="data" id="data">
+  <div class="kicker">Open data</div>
+  <h2 class="sec-title">Explore and download the data</h2>
+  <p class="data-intro">Every number on this site, as navigable heatmaps and as CSV files. Choose a factor to colour the grid, sort and filter the cities, hover any square for its value, click a city to open it on the globe.</p>
+  <div class="panel controls data-ctl">
+    <label class="ctl"><span>View</span><select id="d-view"><option value="years">All cities × years</option><option value="months">One city × months</option></select></label>
+    <label class="ctl" id="d-factor-wrap"><span>Factor</span><select id="d-factor"></select></label>
+    <label class="ctl" id="d-city-wrap" hidden><span>City</span><select id="d-city"></select></label>
+    <label class="ctl" id="d-mfactor-wrap" hidden><span>Monthly factor</span><select id="d-mfactor"><option value="tma">Temperature vs monthly normal</option><option value="tm">Mean temperature</option><option value="pmp">Rainfall vs monthly normal (%)</option><option value="pm">Rainfall (mm)</option></select></label>
+    <label class="ctl" id="d-sort-wrap"><span>Sort cities</span><select id="d-sort"><option value="trend">By warming trend</option><option value="last">By value in 2025</option><option value="mean">By 20-year average</option><option value="name">Alphabetically</option><option value="lon">West → east</option><option value="lat">North → south</option></select></label>
+    <label class="ctl" id="d-cont-wrap"><span>Continent</span><select id="d-cont"><option value="">All continents</option><option>Europe</option><option>Africa</option><option>Asia</option><option>Oceania</option><option>North America</option><option>South America</option></select></label>
+    <label class="chk"><input type="checkbox" id="d-values"> Show numbers</label>
+  </div>
+  <div class="panel">
+    <div class="d-legend" id="d-legend"></div>
+    <div class="chart d-heat" id="d-heat"></div>
+  </div>
+  <div class="downloads">
+    <div class="dl-card"><b>This heatmap</b><span class="small">exactly the table on screen</span><button class="btn btn-small" id="dl-view">↓ CSV</button></div>
+    <div class="dl-card"><b>Yearly data</b><span class="small">71 cities × 20 years, all 12 factors (1,420 rows)</span><button class="btn btn-small" id="dl-annual">↓ CSV</button></div>
+    <div class="dl-card"><b>Monthly data</b><span class="small">temperature and rainfall with monthly normals (17,040 rows)</span><button class="btn btn-small" id="dl-monthly">↓ CSV</button></div>
+    <div class="dl-card"><b>Normals 1991–2020</b><span class="small">yearly and monthly reference values per city</span><button class="btn btn-small" id="dl-normals">↓ CSV</button></div>
+    <div class="dl-card"><b>Trends and cities</b><span class="small">coordinates, trends per decade, decade averages</span><button class="btn btn-small" id="dl-trends">↓ CSV</button></div>
+    <div class="dl-card"><b>Heat interventions</b><span class="small">12 programmes with start year and source</span><button class="btn btn-small" id="dl-interv">↓ CSV</button></div>
+  </div>
+</section>
+
+<footer class="method" id="method">
+  <h2 class="sec-title">Data and method</h2>
+  <div class="method-grid">
+    <p><b>Source.</b> All climate values come from <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a>, which derives them from NASA’s MERRA-2 reanalysis: monthly and yearly mean temperature, rainfall, relative humidity, solar radiation and wind at 2 m for 2006–2025; their 1991–2020 normals; and daily highs and lows, from which we count days ≥ 35 °C and nights ≥ 20 °C and average the daily high and low.</p>
+    <p><b>Method.</b> Anomaly = value of the year minus the city’s 1991–2020 normal. Trend = least-squares line through the 20 yearly values, per decade. All-city figures are simple averages, not weighted by population. Values describe a ~50 km grid cell around the city centre and can differ by several degrees from city-centre stations, especially in mountains or on coasts.</p>
+    <p><b>Interventions.</b> Programmes and start years come from city governments, the EU Climate-ADAPT platform, UNEP, the World Economic Forum and peer-reviewed studies; each card links to its source. Map: Natural Earth 1:110m country outlines.</p>
+    <p><b>Sonification.</b> Values are rescaled to the range of the selected factor across all cities and years, then quantised to the chosen scale. MIDI: note = pitch, velocity = intensity, CC 1 = pitch-factor value (0–127), CC 74 = rainfall, CC 71 = warm nights.</p>
+  </div>
+  <p class="small">Made with Claude for Vert Project · data retrieved December 2026.</p>
+</footer>
+
+<section class="sources" id="sources">
+  <h2 class="sec-title">Sources &amp; references</h2>
+  <p class="src-ack">The data were obtained from the National Aeronautics and Space Administration (NASA) Langley Research Center (LaRC) Prediction Of Worldwide Energy Resources (POWER) Project, funded through the NASA Earth Science Division. Data were obtained from the POWER Project’s Monthly &amp; Annual, Daily and Climatology APIs, version 2.10, on 14 December 2026. POWER’s meteorological values are derived from NASA’s MERRA-2 reanalysis.</p>
+  <div class="src-grid"><div class="src-group"><h3>Climate data · NASA POWER</h3><ul><li><a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER — Prediction Of Worldwide Energy Resources</a> — NASA Langley Research Center, source of every climate value on this site</li><li><a href="https://power.larc.nasa.gov/docs/services/api/temporal/monthly/" target="_blank" rel="noopener">POWER Monthly &amp; Annual API documentation</a> — monthly and yearly values 2006–2025</li><li><a href="https://power.larc.nasa.gov/docs/services/api/temporal/daily/" target="_blank" rel="noopener">POWER Daily API documentation</a> — daily highs and lows used to count hot days and warm nights</li><li><a href="https://power.larc.nasa.gov/docs/services/api/temporal/climatology/" target="_blank" rel="noopener">POWER Climatology API documentation</a> — custom 1991–2020 normals</li><li><a href="https://power.larc.nasa.gov/api/pages/" target="_blank" rel="noopener">POWER API reference (OpenAPI pages)</a></li><li><a href="https://power.larc.nasa.gov/data-access-viewer/" target="_blank" rel="noopener">POWER Data Access Viewer</a> — to check any value by hand</li><li><a href="https://power.larc.nasa.gov/docs/methodology/" target="_blank" rel="noopener">POWER methodology</a></li><li><a href="https://power.larc.nasa.gov/docs/referencing/" target="_blank" rel="noopener">POWER referencing guide</a></li><li><a href="https://power.larc.nasa.gov/docs/acknowledgements/" target="_blank" rel="noopener">POWER acknowledgements</a></li><li><a href="https://registry.opendata.aws/nasa-power/" target="_blank" rel="noopener">NASA POWER on the Registry of Open Data on AWS</a></li></ul></div><div class="src-group"><h3>Exact requests used (example: Rome)</h3><ul><li><a href="https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M,ALLSKY_SFC_SW_DWN,WS2M&amp;start=2006&amp;end=2025&amp;latitude=41.89&amp;longitude=12.48&amp;community=RE&amp;format=JSON" target="_blank" rel="noopener">Monthly &amp; yearly values, 2006–2025</a></li><li><a href="https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M,T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M,ALLSKY_SFC_SW_DWN,WS2M&amp;start=1991&amp;end=2020&amp;latitude=41.89&amp;longitude=12.48&amp;community=RE&amp;format=JSON" target="_blank" rel="noopener">Normals 1991–2020</a></li><li><a href="https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX,T2M_MIN&amp;start=20060101&amp;end=20251231&amp;latitude=41.89&amp;longitude=12.48&amp;community=RE&amp;format=JSON" target="_blank" rel="noopener">Daily highs and lows, 2006–2025</a></li></ul></div><div class="src-group"><h3>Reanalysis behind the data · MERRA-2</h3><ul><li><a href="https://gmao.gsfc.nasa.gov/reanalysis/MERRA-2/docs" target="_blank" rel="noopener">MERRA-2 documentation</a> — NASA Global Modeling and Assimilation Office (GMAO)</li><li><a href="https://www.earthdata.nasa.gov/data/projects/merra-2" target="_blank" rel="noopener">MERRA-2 on NASA Earthdata</a></li><li><a href="https://doi.org/10.1175/JCLI-D-16-0758.1" target="_blank" rel="noopener">Gelaro, R. et al. (2017). The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2). Journal of Climate 30(14), 5419–5454</a></li></ul></div><div class="src-group"><h3>Heat interventions</h3><ul><li><a href="https://www.unep.org/news-and-stories/story/medellin-shows-how-nature-based-solutions-can-keep-people-and-planet-cool" target="_blank" rel="noopener">Medellín — Green Corridors</a></li><li><a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/barcelona-trees-tempering-the-mediterranean-city-climate" target="_blank" rel="noopener">Barcelona — Superblocks (Superilles)</a></li><li><a href="https://eu-mayors.ec.europa.eu/en/news/face-rising-heat-how-can-cities-hit-refresh" target="_blank" rel="noopener">Paris — Oasis schoolyards and street trees</a></li><li><a href="https://prizes.new-european-bauhaus.europa.eu/node/366013" target="_blank" rel="noopener">Milan — ForestaMi</a></li><li><a href="https://www.melbourne.vic.gov.au/community/greening-the-city/urban-forest/Pages/urban-forest-strategy.aspx" target="_blank" rel="noopener">Melbourne — Urban Forest Strategy</a></li><li><a href="https://ams.confex.com/ams/28Hurricanes/webprogram/Paper139102.html" target="_blank" rel="noopener">Seoul — Cheonggyecheon restoration</a></li><li><a href="https://www.preventionweb.net/quick/98827" target="_blank" rel="noopener">Ahmedabad — Heat Action Plan</a></li><li><a href="https://onebillionresilient.org/?p=17816" target="_blank" rel="noopener">Freetown — Chief Heat Officer and shaded markets</a></li><li><a href="https://www.phoenix.gov/administration/departments/streets/initiatives/pavement-maintenance/cool-pavement-program.html" target="_blank" rel="noopener">Phoenix — Cool Pavement</a></li><li><a href="https://nparks.gov.sg/-/media/cuge/ebook/citygreen/cg9/cg9_seeking_natutre_mysterious_ways.pdf" target="_blank" rel="noopener">Singapore — Nature Ways</a></li><li><a href="https://weforum.org/agenda/2023/05/cities-heatwaves-climate-solutions" target="_blank" rel="noopener">Seville — Policy of shade</a></li><li><a href="https://lokaleregelgeving.overheid.nl/CVDR20267" target="_blank" rel="noopener">Rotterdam — Green roofs</a></li><li><a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/barcelona-trees-tempering-the-mediterranean-city-climate" target="_blank" rel="noopener">EU Climate-ADAPT — Barcelona superblocks case study</a></li><li><a href="https://www.weforum.org/stories/2021/08/colombias-medellin-plants-green-corridors-to-beat-rising-heat/" target="_blank" rel="noopener">World Economic Forum — Medellín green corridors</a></li><li><a href="https://www.preventionweb.net/quick/98827" target="_blank" rel="noopener">PreventionWeb — Ahmedabad heat early warning system</a></li><li><a href="https://www.melbourne.vic.gov.au/community/greening-the-city/urban-forest/Pages/urban-forest-strategy.aspx" target="_blank" rel="noopener">City of Melbourne — Urban Forest Strategy</a></li><li><a href="https://www.comune.milano.it/en/-/verde.-nasce-il-fondo-forestami-obiettivo-3-milioni-di-alberi-entro-il-2030" target="_blank" rel="noopener">Comune di Milano — ForestaMi fund</a></li><li><a href="https://nparks.gov.sg/about-us/city-in-nature" target="_blank" rel="noopener">NParks Singapore — City in Nature</a></li><li><a href="https://www.phoenix.gov/administration/departments/streets/initiatives/pavement-maintenance/cool-pavement-program.html" target="_blank" rel="noopener">City of Phoenix — Cool Pavement Program</a></li></ul></div><div class="src-group"><h3>Map and software</h3><ul><li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> — public-domain country outlines, 1:110m</li><li><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas (TopoJSON build of Natural Earth)</a></li><li><a href="https://d3js.org/" target="_blank" rel="noopener">D3.js</a> — charts, globe projection and maps</li><li><a href="https://fontsource.org/" target="_blank" rel="noopener">Fontsource via jsDelivr</a> — Instrument Serif, Inter, JetBrains Mono</li></ul></div></div>
+  <p class="small src-cite"><b>Cite this atlas:</b> Vert Project (2026). <i>Climate change, city by city — Heat Atlas, 71 cities 2006–2025.</i> https://vert-heat-atlas.netlify.app. Climate data: NASA LaRC POWER Project (API v2.10, accessed 14 Dec 2026), from MERRA-2 (Gelaro et al., 2017).</p>
+</section>
+
+
+<div class="tip" id="tip" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/data.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/collapse.js"></script>
+</body>
+</html>

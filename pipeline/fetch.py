@@ -72,6 +72,7 @@ def main():
     old = json.load(open(win_path)) if os.path.exists(win_path) else {}
     fresh = a.refresh or old.get("start") != start or old.get("end") != end
     print(f"window {start}-{end}" + (" (new window: downloading everything again)" if fresh else ""), flush=True)
+    got = 0
     for i, c in enumerate(cs):
         s = f"{i:02d}"
         jobs = [
@@ -82,9 +83,12 @@ def main():
         for url, name, redo in jobs:
             p = os.path.join(RAW, name)
             if redo or not os.path.exists(p):
-                json.dump(get_json(url), open(p, "w"))
+                json.dump(get_json(url), open(p, "w")); got += 1
         print(f"{i + 1:2d}/{len(cs)} {c['city']}", flush=True)
-    json.dump({"start": start, "end": end, "retrieved": datetime.date.today().isoformat(), "api": "NASA POWER v2.10"}, open(win_path, "w"))
+    # keep the old retrieval date when nothing new was downloaded, so an unchanged month changes nothing
+    retrieved = datetime.date.today().isoformat() if got or not old.get("retrieved") else old["retrieved"]
+    json.dump({"start": start, "end": end, "retrieved": retrieved, "api": "NASA POWER v2.10"}, open(win_path, "w"))
+    print(f"{got} files downloaded")
 
 
 if __name__ == "__main__":

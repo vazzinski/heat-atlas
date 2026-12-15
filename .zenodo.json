@@ -1,0 +1,53 @@
+{
+  "title": "Heat Atlas: Climate change, city by city",
+  "upload_type": "software",
+  "description": "Open-source, self-updating web atlas of 20 years of temperature and heat extremes in 71 cities, derived from NASA POWER (MERRA-2). A monthly GitHub Actions workflow fetches new data, rebuilds the derived dataset, runs automated checks and redeploys a static website; every output records its source and retrieval date. Includes CSV export, heatmaps and data sonification.",
+  "creators": [
+    {
+      "name": "Azzimato, Valerio",
+      "affiliation": "Vert Project SRL; Università degli Studi Link Campus, Rome"
+    },
+    {
+      "name": "Spallotta, Francesco",
+      "affiliation": "Vert Project SRL; Sapienza University of Rome"
+    },
+    {
+      "name": "Ruperto, Marco",
+      "affiliation": "Vert Project SRL"
+    },
+    {
+      "name": "Ruperto, Matteo",
+      "affiliation": "Vert Project SRL"
+    },
+    {
+      "name": "Vert Project",
+      "affiliation": "Vert Project SRL, Rome, Italy"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "climate change",
+    "urban warming",
+    "open data",
+    "NASA POWER",
+    "MERRA-2",
+    "reproducibility",
+    "continuous integration",
+    "sonification"
+  ],
+  "version": "1.0.0",
+  "notes": "Supported by ESA BIC Lazio (European Space Agency Business Incubation Centre Lazio), managed by Lazio Innova. Online through the Vert Project website: https://vert-project.com",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/vazzinski/heat-atlas",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1175/JCLI-D-16-0758.1",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

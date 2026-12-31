@@ -9,6 +9,10 @@ on:
         description: "Download everything again (POWER sometimes revises past values)"
         type: boolean
         default: false
+      deploy:
+        description: "Deploy the site even if the data did not change (after a change to the site itself)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -56,5 +60,5 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Deploy to Netlify
-        if: steps.commit.outputs.changed == 'true' && env.NETLIFY_AUTH_TOKEN != ''
+        if: (steps.commit.outputs.changed == 'true' || inputs.deploy) && env.NETLIFY_AUTH_TOKEN != ''
         run: npx -y netlify-cli@17 deploy --prod --dir public --site "$NETLIFY_SITE_ID" --message "Data update"

@@ -202,3 +202,22 @@ section.folded h2.sec-title{margin-bottom:0}
 .to-top.on{opacity:1;pointer-events:auto}
 .chapter{scroll-margin-top:80px}
 .ch-chip,.ch-all{font-size:12.5px;padding:5px 11px}
+
+/* the whole planet */
+.planet{max-width:1400px;margin:0 auto;padding:64px clamp(12px,3vw,40px);border-top:1px solid var(--line)}
+.planet-head p{color:#cdd3de;max-width:80ch}
+.planet-ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin:18px 0}
+.planet-ctl .year-ctl{min-width:220px;flex:1}
+.planet-ctl .year-ctl input{width:100%}
+.planet-map{position:relative;padding:10px;overflow:hidden}
+.planet-map canvas{display:block;width:100%;height:auto;image-rendering:auto}
+.planet-map svg{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:auto}
+.pl-now{position:absolute;left:18px;top:14px;pointer-events:none;background:rgba(7,9,15,.78);border:1px solid var(--line);border-radius:12px;padding:6px 14px 8px;flex-direction:column;gap:2px;align-items:flex-start}
+.pl-now .now-small{color:#dfe4ee}
+.pl-now .now-rec{display:block;margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--hot2);letter-spacing:.06em;text-transform:uppercase}
+.pl-legend{position:static;width:min(320px,100%);margin:12px 0 0}
+.pl-legend .legend-bar{width:100%}
+#pl-strip{margin-top:14px}
+.planet-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.planet-notes .btn{margin:6px 6px 0 0}
+@media (max-width:760px){.planet-notes{grid-template-columns:1fr}.pl-now{position:static;margin:0 0 8px;padding:4px 10px 6px;width:max-content}.pl-now .now-big{font-size:24px}.pl-now .now-small{font-size:11px}}

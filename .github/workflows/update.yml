@@ -33,8 +33,12 @@ jobs:
           restore-keys: power-raw-
       - name: Download (only what is new)
         run: python pipeline/fetch.py ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Download the whole-planet grid (only years that are missing)
+        run: python pipeline/fetch_world.py
       - name: Build tables and site data
-        run: python pipeline/build.py
+        run: |
+          python pipeline/build.py
+          python pipeline/build_world.py
       - name: Check
         run: python pipeline/check.py
       - name: Render site
@@ -44,7 +48,7 @@ jobs:
         run: |
           git config user.name "heat-atlas-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/csv public
+          git add data/csv data/world_t2m_2p5.json public
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No new data."
           else

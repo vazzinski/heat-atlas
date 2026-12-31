@@ -44,8 +44,10 @@ Python 3.9+ and nothing else (standard library only).
 
 ```bash
 python pipeline/fetch.py     # download NASA POWER files into data/raw/ (about 210 requests)
+python pipeline/fetch_world.py  # whole-planet yearly temperature on a 2.5° grid, data/world_t2m_2p5.json (only missing years)
 python pipeline/build.py     # data/csv/*.csv and public/data.json
-python pipeline/check.py     # sanity checks (completeness, ranges, monthly vs yearly consistency)
+python pipeline/build_world.py  # public/world_grid.json (anomalies vs 1991-2020, 30-year trends) and data/csv/world_global_mean.csv
+python pipeline/check.py     # sanity checks (completeness, ranges, monthly vs yearly consistency, world grid)
 python pipeline/render.py    # fill the year placeholders in src/ and write the site to public/
 ```
 
@@ -67,7 +69,7 @@ Without them the workflow still updates the repository.
 ## Repository layout
 
 ```
-pipeline/   fetch.py, build.py, check.py, render.py
+pipeline/   fetch.py, fetch_world.py, build.py, build_world.py, check.py, render.py
 data/       cities.csv, interventions.csv, world.json, csv/ (built tables)
 src/        site sources (HTML, CSS, JS) with year placeholders
 public/     the built site, as deployed

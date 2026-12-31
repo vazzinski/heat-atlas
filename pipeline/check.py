@@ -21,6 +21,27 @@ for c in d["cities"]:
         mm = sum(c["tm"][i * 12:(i + 1) * 12]) / 12
         if abs(mm - c["s"]["t_mean"][i]) > 0.25: errors.append(f"{c['name']} {Y[i]}: yearly {c['s']['t_mean'][i]} vs monthly mean {mm:.2f}")
     if not -3 < c["trend"]["t_mean"] < 3: errors.append(f"{c['name']}: implausible trend {c['trend']['t_mean']}")
+# the whole-planet grid (fetch_world.py + build_world.py)
+import base64, math
+src = json.load(open(os.path.join(ROOT, "data", "world_t2m_2p5.json")))
+wg = json.load(open(os.path.join(ROOT, "public", "world_grid.json")))
+n = wg["nlat"] * wg["nlon"]
+sy = src["years"]
+if sy != list(range(1991, sy[-1] + 1)): errors.append("world source years are not consecutive from 1991")
+for y in sy:
+    v = src["t"][str(y)]
+    if len(v) != n or any(x is None or not -6000 <= x <= 4500 for x in v): errors.append(f"world {y}: missing or out-of-range cells")
+wy = wg["years"]
+if wy != list(range(sy[-1] - 29, sy[-1] + 1)): errors.append("world map does not show the last 30 years")
+if wy[-1] < Y[-1]: errors.append(f"world grid ends in {wy[-1]}, city data in {Y[-1]}")
+if len(base64.b64decode(wg["anom"])) != 30 * n or len(base64.b64decode(wg["trend"])) != 2 * n: errors.append("world grid arrays have the wrong size")
+if len(wg["global"]) != 30 or any(abs(v) > 2 for v in wg["global"]): errors.append("implausible global anomalies")
+if not -0.5 < wg["global_trend"] < 1: errors.append(f"implausible global trend {wg['global_trend']}")
+lat = [wg["lat0"] - i * wg["res"] for i in range(wg["nlat"])]
+w = [math.cos(math.radians(la)) for la in lat for _ in range(wg["nlon"])]
+norm = [x / 10 for x in __import__("struct").unpack("<" + "h" * n, base64.b64decode(wg["normal"]))]
+gn = sum(a * b for a, b in zip(norm, w)) / sum(w)
+if not 13 < gn < 16: errors.append(f"global 1991-2020 mean temperature {gn:.2f} °C is implausible")
 if errors:
     print("\n".join(errors)); sys.exit(1)
-print(f"checks passed: 71 cities, {Y[0]}-{Y[-1]}")
+print(f"checks passed: 71 cities, {Y[0]}-{Y[-1]}; world grid {wy[0]}-{wy[-1]}, global normal {gn:.1f} °C, trend {wg['global_trend']:+.2f} °C/decade")
